@@ -1,0 +1,386 @@
+/* ─── Reset & Tokens ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #0d0f14;
+  --surface:      #161a23;
+  --surface-2:    #1e2330;
+  --border:       #2a2f3d;
+  --text:         #e8ecf4;
+  --muted:        #7b839a;
+  --primary:      #6366f1;
+  --primary-glow: #6366f133;
+  --success:      #10b981;
+  --danger:       #ef4444;
+  --radius:       14px;
+  --radius-sm:    8px;
+  --font-head:    'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   0.22s cubic-bezier(.4,0,.2,1);
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── Layout ──────────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.main-content {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ─── Navbar ──────────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 64px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.brand-icon { font-size: 1.4rem; }
+
+.navbar-links { display: flex; gap: 0.5rem; }
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover { color: var(--text); background: var(--surface-2); }
+
+.nav-link.active {
+  color: #fff;
+  background: var(--primary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ─── Page Header ─────────────────────────────────────────────── */
+.page-header { margin-bottom: 2.5rem; }
+
+.page-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.4rem;
+}
+
+/* ─── Search ──────────────────────────────────────────────────── */
+.search-input {
+  width: 100%;
+  max-width: 480px;
+  padding: 0.75rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-input::placeholder { color: var(--muted); }
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* ─── Card Grid ───────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ─── Student Card ────────────────────────────────────────────── */
+.student-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  animation: fadeUp 0.4s ease both;
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, var(--primary));
+  box-shadow: 0 8px 32px #00000040;
+}
+
+.student-card.is-favourite {
+  border-color: #f59e0b55;
+  background: linear-gradient(135deg, var(--surface) 80%, #f59e0b08);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatar.sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+}
+
+.card-info { flex: 1; min-width: 0; }
+
+.student-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roll-badge {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.fav-star { font-size: 1.1rem; color: #f59e0b; flex-shrink: 0; }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.dept-tag {
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.gpa-tag { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+/* ─── Add Button ──────────────────────────────────────────────── */
+.add-btn {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter var(--transition), transform var(--transition);
+  background: var(--accent, var(--primary));
+  color: #fff;
+}
+
+.add-btn:hover:not(:disabled) { filter: brightness(1.12); transform: scale(1.02); }
+
+.add-btn.added,
+.add-btn:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: not-allowed;
+  border: 1px solid var(--border);
+}
+
+.add-btn.pulse {
+  animation: pulse 0.5s ease;
+  background: var(--success) !important;
+  color: #fff !important;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ─── Favourite List ──────────────────────────────────────────── */
+.fav-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.fav-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), transform var(--transition);
+  animation: fadeUp 0.35s ease both;
+}
+
+.fav-row:hover {
+  border-color: var(--accent, var(--primary));
+  transform: translateX(3px);
+}
+
+.fav-rank {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.fav-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+
+.fav-meta { font-size: 0.8rem; color: var(--muted); }
+
+/* ─── Remove Button ───────────────────────────────────────────── */
+.remove-btn {
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--danger);
+  border-radius: 100px;
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  flex-shrink: 0;
+}
+
+.remove-btn:hover { background: var(--danger); color: #fff; transform: scale(1.05); }
+
+/* ─── Empty State ─────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 3rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state.big { padding: 5rem 2rem; gap: 1rem; }
+.empty-state.big h2 { font-family: var(--font-head); font-size: 1.5rem; color: var(--text); }
+.empty-icon { font-size: 3rem; }
+
+/* ─── Links ───────────────────────────────────────────────────── */
+.go-back-btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: filter var(--transition), transform var(--transition);
+}
+
+.go-back-btn:hover { filter: brightness(1.1); transform: scale(1.03); }
+
+.go-back-btn.outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.go-back-btn.outline:hover { border-color: var(--primary); color: var(--text); }
+
+.fav-footer { margin-top: 2rem; }
+
+/* ─── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .main-content { padding: 1.5rem 1rem 3rem; }
+  .navbar { padding: 0 1rem; }
+  .brand-name { display: none; }
+  .fav-row { flex-wrap: wrap; }
+  .remove-btn { margin-left: auto; }
+}
